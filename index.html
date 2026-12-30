@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Załącznik 1 — Specyfikacja meblowa (Kuchnia)</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="editor no-print" aria-label="Edytor specyfikacji">
+      <div class="editor-header">
+        <h1>Konfigurator specyfikacji</h1>
+        <p class="muted">Załącznik 1 — Kuchnia (podgląd na żywo + eksport)</p>
+      </div>
+
+      <section class="panel">
+        <h2>Dokument i umowa</h2>
+        <div class="grid-2">
+          <label>Miejscowość
+            <input id="cityInput" type="text" value="Miejscowość" />
+          </label>
+          <label>Data
+            <input id="dateInput" type="text" value="" placeholder="np. 30.12.2026" />
+          </label>
+          <label>Nr umowy
+            <input id="contractNoInput" type="text" value="............" />
+          </label>
+          <label>Data umowy
+            <input id="contractDateInput" type="text" value="..............." />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-top">
+          <h2>Bloki frontów i korpusów</h2>
+          <button id="addBlockBtn" type="button" class="btn btn-secondary">+ Dodaj blok</button>
+        </div>
+        <div id="blocksEditor"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Blaty / Cokoły / Wykończenie ścian między szafkami</h2>
+
+        <div class="sub-panel">
+          <h3>Blaty</h3>
+          <div class="grid-2">
+            <label>Rodzaj
+              <select id="countertopType">
+                <option value="Laminowany" selected>Laminowany</option>
+                <option value="Kamienny">Kamienny</option>
+                <option value="HPL">HPL</option>
+                <option value="Konglomerat">Konglomerat</option>
+              </select>
+            </label>
+            <label id="countertopThicknessWrap">Grubość
+              <select id="countertopThickness"></select>
+            </label>
+          </div>
+          <label id="countertopPatternWrap">Wzór
+            <input id="countertopPattern" type="text" value="Dąb craft" placeholder="np. Dąb craft" />
+          </label>
+        </div>
+
+        <div class="sub-panel">
+          <h3>Cokoły</h3>
+          <p class="hint">Generowane automatycznie z bloków frontów (bez osobnych bloków „Wiszących”; przy blokach mieszanych z „Wiszącymi” tylko „dla szafek wysokich”).</p>
+          <div id="plinthPreviewEditor" class="mini-list"></div>
+        </div>
+
+        <div class="sub-panel">
+          <h3>Ściany (Wykończenie ścian między szafkami)</h3>
+          <div class="grid-2">
+            <label>Rodzaj
+              <select id="wallType">
+                <option value="Jak blat" selected>Jak blat</option>
+                <option value="Płyta Splashback 10mm">Płyta Splashback 10mm</option>
+                <option value="Glazura">Glazura</option>
+                <option value="Inne - po stronie inwestora">Inne - po stronie inwestora</option>
+              </select>
+            </label>
+            <label id="wallMountingWrap" class="hidden">Montaż
+              <select id="wallMounting">
+                <option value="Przed kuchnią">Przed kuchnią</option>
+                <option value="Po kuchni">Po kuchni</option>
+              </select>
+            </label>
+          </div>
+          <label id="wallPatternWrap" class="hidden">Wzór
+            <input id="wallPattern" type="text" value="" placeholder="Wpisz wzór" />
+          </label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="printBtn" type="button" class="btn btn-primary">Drukuj / Zapisz PDF</button>
+        <button id="exportJsonBtn" type="button" class="btn btn-secondary">Eksport JSON</button>
+        <button id="resetBtn" type="button" class="btn btn-ghost">Reset</button>
+      </div>
+    </aside>
+
+    <main class="preview-wrap">
+      <article class="page" id="specPage">
+        <header class="doc-top">
+          <div class="date-box">
+            <div class="dots">............................................</div>
+            <div id="docDateLine" class="date-caption">Miejscowość, dnia</div>
+          </div>
+          <h1 class="doc-title">Załącznik 1</h1>
+          <p id="docSubtitle" class="doc-subtitle">Specyfikacja do umowy ............ z dnia ...............</p>
+        </header>
+
+        <div class="section-ribbon">
+          <span class="ribbon-badge">Kuchnia</span>
+          <span class="ribbon-line"></span>
+        </div>
+
+        <div id="blocksContainer"></div>
+
+        <section class="card">
+          <div class="card-header">Blaty / Cokoły / Wykończenie ścian między szafkami</div>
+          <table class="spec-table">
+            <tbody id="finishesTableBody"></tbody>
+          </table>
+        </section>
+
+        <section class="signatures">
+          <div class="sig">
+            <div class="dots">............................................</div>
+            <div>podpis ZAMAWIAJĄCEGO</div>
+          </div>
+          <div class="sig">
+            <div class="dots">............................................</div>
+            <div>podpis WYKONAWCY</div>
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          <div>Załącznik 1 — Specyfikacja do umowy</div>
+          <div>Strona 1 z 1</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
